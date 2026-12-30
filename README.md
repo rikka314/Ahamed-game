@@ -1,29 +1,14 @@
-# AhaMed Doctor Game
+![AhaMed Doctor Game · 标准病人问诊演练](.github/readme/banner.svg)
 
-独立的 Web 单人模拟医生游戏。目标是俯视 2D 像素风体验：玩家可以在诊所等场景中自由走动、与 NPC 和环境交互，并完成问诊、检查、诊断和复盘。
+**从一句「今天哪里不舒服？」开始。** AhaMed 从 30 个虚构病例中随机分配一位标准病人。你可以自由追问，在同一个输入框里说出最终诊断，再看总分和六项分数。选择「再来一局」即可接诊下一位病人。
 
-游戏层独立 package 已在 `game/` 初始化，并完成可运行的 Phaser 4 浏览器 PoC。当前可以在占位诊所场景中使用键盘或触摸移动、接近患者 NPC，并通过 React/Phaser typed bridge 打开 DOM 交互界面。
+[本地运行](#本地运行) · [对话工作台](game/README.md) · [模型说明](model/README.md) · [共享契约](share/README.md) · [版本限制](#版本限制)
 
-## 技术栈
-
-- 当前游戏层：Next.js 16.3.2、React 19.2.8、TypeScript 5.9.3、Phaser 4.2.1
-- 根目录遗留壳：Next.js 15，仅暂作未来集成壳候选
-- 地图与碰撞：Tiled 1.12.2 JSON、Phaser Arcade Physics
-- 单机存档：IndexedDB
-- 测试：Vitest、Playwright
-
-完整选型、浏览器边界、素材管线与实施顺序见 [技术栈.md](docx/baseknowledge/技术栈.md)。
-
-## 前期并行开发结构
-
-- `game/`：游戏层独立项目边界，负责二维世界、模拟经营、美术表现和客户端体验。
-- `model/`：模型层独立项目边界，负责病例、LLM 编排、患者模拟、检查、诊断与评测。
-- `share/`：共享连接层，负责契约、Schema、fixture、跨层测试和最终合并规则。
-- 当前根目录的 Next.js 初始化壳暂时保留；`game/` 已作为现阶段独立游戏开发和运行入口，根壳最终是否保留留待 MVP 合并方案审核。
-
-三层之间的职责、接口和合并门槛见 [共享层基本内容.md](docx/baseknowledge/共享层基本内容.md)。
+> 仅供模拟问诊与教学练习。模型回复可能包含事实错误，请勿用于真实诊疗。
 
 ## 本地运行
+
+从仓库根目录进入 [game/](game/)，启动独立的 Next.js 应用。
 
 ```bash
 cd game
@@ -31,11 +16,21 @@ npm install
 npm run dev
 ```
 
-访问 `http://localhost:3020`。
+打开 [localhost:3020](http://localhost:3020/)。实际问诊需要服务端配置可用的模型服务和密钥。配置缺失或服务失败时，系统会提示错误。配置要求与测试命令见[游戏层说明](game/README.md)。
 
-## 当前边界
+| 入口 | 可以做什么 |
+| --- | --- |
+| [标准病人工作台](game/app/page.tsx) | 从随机分诊开始问诊，明确表达最终诊断后自动评分。刷新页面可恢复会话。 |
+| [二维诊所预览](http://localhost:3020/world-preview) | 用键盘或触摸移动，靠近病人触发互动。场景使用占位素材。 |
 
-- `game/package.json` 已精确锁定 Phaser 4.2.1，并使用官方 npm registry 生成 lockfile
-- 当前场景是程序生成的运行时占位 PoC，不是正式 Tiled 地图或像素素材
-- 尚未接入 `share/` contract、病例 mock、IndexedDB 存档、经营系统、AhaMed 主站、数据库或真实模型 API
-- 不修改知识库和最短学习路径项目
+## 开发结构
+
+- [game/](game/) 使用 Next.js 16、React 19 和 TypeScript。服务端负责接入模型，浏览器接收允许展示的字段。Phaser 4 负责二维预览、碰撞和输入。仓库根目录的 Next.js 15 应用保留作早期集成原型。
+- [model/](model/) 负责病例、患者模拟、检查、评分和评测，使用 SQLite 持久化会话。未披露的病例事实、标准答案及评分规则保留在服务端。
+- [share/](share/) 定义双方共用的数据结构、JSON Schema、状态机和契约测试。详见[共享层设计](docx/baseknowledge/共享层基本内容.md)。
+
+## 版本限制
+
+当前对话版使用 r9 病例清单。E5 r3 候选版本的技术检查通过，但对话审核记录了事实错误，部分来源与许可评估尚未运行，整体结论为 `reported_with_failures`。详见[项目现状](AI_CONTEXT.md)。
+
+正式 Tiled 地图、像素素材、IndexedDB 存档与诊所经营仍在规划中。二维场景的选型和实现顺序见[技术栈](docx/baseknowledge/技术栈.md)。

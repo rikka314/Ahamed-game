@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" role="img" aria-label="AhaMed 标准病人问诊演练">
+  <title>AhaMed · 标准病人问诊演练</title>
+  <desc>两枚交叠的对话气泡连接问诊者和虚构病人，脉搏线随对话亮起。</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".55"><stop stop-color="#211941"/><stop offset="1" stop-color="#48387d"/></linearGradient>
+    <radialGradient id="light" cx=".72" cy=".5" r=".65"><stop stop-color="#a498ff" stop-opacity=".52"/><stop offset="1" stop-color="#816ade" stop-opacity="0"/></radialGradient>
+    <pattern id="pulse" width="66" height="66" patternUnits="userSpaceOnUse"><path d="M33 29v8m-4-4h8" stroke="#c5b7fc" stroke-width="1.4" opacity=".2"/></pattern>
+    <linearGradient id="reply" x2=".85" y2="1"><stop stop-color="#fdcbb5"/><stop offset="1" stop-color="#f49cb7"/></linearGradient>
+    <style>@media (prefers-reduced-motion:reduce){.motion{display:none}}</style>
+  </defs>
+  <rect width="1280" height="380" rx="24" fill="url(#night)"/>
+  <rect width="1280" height="380" rx="24" fill="url(#pulse)"/>
+  <rect class="motion" width="1280" height="380" rx="24" opacity=".44" fill="url(#light)">
+    <animate attributeName="opacity" values=".3;.74;.3" dur="9s" repeatCount="indefinite"/>
+  </rect>
+  <g stroke="#c7bbff" stroke-width="1.6" fill="none" opacity=".25">
+    <path d="M601 380Q761 286 721 132T769 0M653 380Q813 304 751 116T809 0M1115 380Q1185 307 1280 319M1133 0Q1183 65 1280 38"/>
+    <path d="M586 179H659L671 156L688 214L701 179H804M1022 179H1206L1222 156L1234 209L1247 179H1280"/>
+  </g>
+  <g transform="translate(967 190)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-158-122H28Q77-122 77-73V1Q77 51 28 51H-74L-146 98L-133 51H-158Q-207 51-207 1V-73Q-207-122-158-122Z" fill="#413577" stroke="#e6e1ff" stroke-width="7"/>
+    <path d="M-161-33H-121L-104-54L-86-14L-64-84L-40 5L-18-33H32" fill="none" stroke="#aba2ff" stroke-width="8"/>
+    <path class="motion" d="M-161-33H-121L-104-54L-86-14L-64-84L-40 5L-18-33H32" fill="none" stroke="#faf7ff" stroke-width="8" stroke-dasharray="76 365">
+      <animate attributeName="stroke-dashoffset" values="90;-351" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M46-1H166Q211-1 211 44V67Q211 111 166 111H156L161 145L109 111H46Q2 111 2 67V44Q2-1 46-1Z" fill="url(#reply)" stroke="#ffe0d9" stroke-width="5"/>
+    <g fill="#492949"><circle cx="64" cy="55" r="10"/><circle cx="106" cy="55" r="10"/><circle cx="148" cy="55" r="10"/></g>
+    <path d="M159-107v45m-23-23h46" stroke="#ffe1d8" stroke-width="10"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="76" y="201" font-size="133" font-weight="700" letter-spacing="-4" fill="#fcf9ff">AhaMed</text>
+    <text x="85" y="281" font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="42" letter-spacing="6" fill="#e7dfff">标准病人问诊演练</text>
+  </g>
+  <circle cx="621" cy="193" r="10" fill="#ffb5bd"/>
+  <circle class="motion" cx="621" cy="193" r="10" stroke="#ffbdca" fill="none" stroke-width="2">
+    <animate attributeName="r" values="11;24" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".9;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
